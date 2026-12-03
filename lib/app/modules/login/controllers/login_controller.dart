@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/middleware/auth_middleware.dart';
 import '../../../core/services/auth_service.dart';
 import '../../../routes/app_routes.dart';
 
@@ -17,9 +18,10 @@ class LoginController extends GetxController {
     isLoading.value = true;
     try {
       await auth.login(email: emailC.text.trim(), password: passC.text);
+      final (target, args) = PendingRoute.take();
       Get.snackbar('Berhasil', 'Selamat datang kembali di MagerTV 🎉',
           snackPosition: SnackPosition.BOTTOM);
-      Get.offAllNamed(Routes.HOME);
+      Get.offAllNamed(target ?? Routes.HOME, arguments: args);
     } on AuthFailure catch (e) {
       Get.snackbar('Gagal masuk', e.message,
           snackPosition: SnackPosition.BOTTOM);

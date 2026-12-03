@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../data/models/show_model.dart';
+import '../../../routes/app_routes.dart';
 import '../controllers/home_controller.dart';
 
 class HomeView extends GetView<HomeController> {
@@ -15,8 +16,7 @@ class HomeView extends GetView<HomeController> {
           actions: [
             IconButton(
               icon: const Icon(Icons.bookmarks_outlined),
-              onPressed: () => Get.snackbar('Segera hadir',
-                  'Halaman Saved dibangun di branch feat/detail-firestore'),
+              onPressed: () => Get.toNamed(Routes.SAVED),
             ),
           ],
         ),
@@ -146,8 +146,7 @@ class _ShowCard extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => Get.snackbar('Segera hadir',
-            'Halaman Detail dibangun di branch feat/detail-firestore'),
+        onTap: () => Get.toNamed(Routes.DETAIL, arguments: show),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

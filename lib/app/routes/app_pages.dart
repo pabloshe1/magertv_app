@@ -1,12 +1,17 @@
 import 'package:get/get.dart';
 
+import '../core/middleware/auth_middleware.dart';
 import '../core/services/auth_service.dart';
+import '../modules/detail/bindings/detail_binding.dart';
+import '../modules/detail/views/detail_view.dart';
 import '../modules/home/bindings/home_binding.dart';
 import '../modules/home/views/home_view.dart';
 import '../modules/login/bindings/login_binding.dart';
 import '../modules/login/views/login_view.dart';
 import '../modules/register/bindings/register_binding.dart';
 import '../modules/register/views/register_view.dart';
+import '../modules/saved/bindings/saved_binding.dart';
+import '../modules/saved/views/saved_view.dart';
 import 'app_routes.dart';
 
 class AppPages {
@@ -26,5 +31,15 @@ class AppPages {
         name: Routes.HOME,
         page: () => const HomeView(),
         binding: HomeBinding()),
+    GetPage(
+        name: Routes.DETAIL,
+        page: () => const DetailView(),
+        binding: DetailBinding()),
+    GetPage(
+      name: Routes.SAVED,
+      page: () => const SavedView(),
+      binding: SavedBinding(),
+      middlewares: [AuthMiddleware()],
+    ),
   ];
 }
