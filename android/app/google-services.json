@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1091721173523",
+    "project_id": "magertv-smk",
+    "storage_bucket": "magertv-smk.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091721173523:android:981f8dfa93956982997de6",
+        "android_client_info": {
+          "package_name": "com.pablo.magertv_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA_ZLnMx19niRDVpoFisax-v1P4fnyhrTo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
