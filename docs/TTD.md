@@ -1,4 +1,5 @@
 # TTD — Desain Teknis MagerTV
+Tagline: "Nonton dari kasur, catat dari sini"
 
 ## 1. Stack
 get · dio · firebase_core / firebase_auth / cloud_firestore · shimmer ·
@@ -8,7 +9,7 @@ shared_preferences · hive_ce + hive_ce_flutter (bonus) · flutter_launcher_icon
 lib/app/
   core/        theme/, values/, utils/, widgets/
   data/
-    models/    show_model.dart
+    models/    show_model.dart, watchlist_item_model.dart
     remote/    dio_client.dart, show_remote_data_source.dart
     repository/ show_repository.dart
     services/  auth_service.dart, watchlist_service.dart, theme_service.dart
@@ -45,17 +46,22 @@ login sukses -> Get.offNamed(route tujuan). InitialRoute: currentUser != null ? 
 
 ## 5. Firestore
 users/{uid}/watchlist/{showId}:
-  showId, title, imageUrl, genres, note, createdAt (serverTimestamp)
+  showId, title, imageUrl, genres,
+  myRating (int 1-5, wajib),
+  note (string, opsional),
+  createdAt (serverTimestamp)
 Doc ID = showId -> otomatis anti-duplikat.
 Rules: match /users/{uid}/watchlist/{doc} {
   allow read, write: if request.auth != null && request.auth.uid == uid; }
-Read: .snapshots() -> bindStream ke RxList. Delete: doc.delete(). Create: doc.set().
+Read: .snapshots() -> bindStream ke RxList. Delete: doc.delete().
+Create/Update: doc.set() dengan merge: true (untuk edit rating/catatan).
 
 ## 6. State (tanpa setState utk bisnis)
 HomeController: RxList<ShowModel>, RxBool isLoading, RxString error/query,
   fetch() try-catch DioException -> state error + retry; search debounce.
-DetailController: terima Get.arguments; simpan via WatchlistService.
-SavedController: stream per-uid; logout via AuthService.
+DetailController: terima Get.arguments; RxInt myRating (default 0), TextEditingController note;
+  simpan via WatchlistService (validasi rating 1-5).
+SavedController: stream per-uid; logout via AuthService; inline edit rating/catatan.
 
 ## 7. Lingkungan (warisan fix Sesi 12 — JANGAN ulangi errornya)
 JDK 17 sudah diset global via flutter config. Begitu firebase_auth masuk:
@@ -67,5 +73,5 @@ JDK 17 sudah diset global via flutter config. Begitu firebase_auth masuk:
 |---|---|---|
 | 3 Des | docs/wireframe, feat/setup-struktur, feat/auth | docs + wireframe + setup + login/register jalan |
 | 4 Des | feat/home-api | model, dio, repository, home + search + 3 state |
-| 5 Des | feat/detail-firestore (+ feat/bonus-opsional) | detail, middleware, saved CRUD, logout |
+| 5 Des | feat/detail-firestore (+ feat/bonus-opsional) | detail, middleware, saved CRUD + rating, logout |
 | 6 Des | chore/release-apk -> merge main | ikon, label, INTERNET, split-per-abi, uji HP, README, submit <= 23:59 |

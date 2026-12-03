@@ -3,7 +3,7 @@ Versi 1.0 · 3 Des 2026 · Pemilik: Pablo (individu)
 
 ## 1. Latar Belakang
 Penonton serial sering lupa judul tontonan, progres, dan catatan pribadinya
-karena tersebar di chat dan notes. MagerTV menyatukan katalog serial
+karena tersebar di chat dan notes. MagerTV — "Nonton dari kasur, catat dari sini" — menyatukan katalog serial
 (sumber: TVMaze API) dengan watchlist + catatan pribadi per akun (Firestore).
 
 ## 2. Tujuan
@@ -19,7 +19,7 @@ karena tersebar di chat dan notes. MagerTV menyatukan katalog serial
 | Evaluator SanberCode | verifikasi 7 komponen rubrik + histori Git |
 
 ## 4. Ruang Lingkup
-IN  : Login, Register, Home (list + search), Detail, Saved (CRUD + logout);
+IN  : Login, Register, Home (list + search), Detail, Saved (CRUD + rating pribadi + catatan + logout);
       bonus: filter genre, cache Hive CE, dark/light mode.
 OUT : streaming/download video, fitur sosial/chat, pembayaran, rilis iOS.
 
