@@ -75,3 +75,10 @@ JDK 17 sudah diset global via flutter config. Begitu firebase_auth masuk:
 | 4 Des | feat/home-api | model, dio, repository, home + search + 3 state |
 | 5 Des | feat/detail-firestore (+ feat/bonus-opsional) | detail, middleware, saved CRUD + rating, logout |
 | 6 Des | chore/release-apk -> merge main | ikon, label, INTERNET, split-per-abi, uji HP, README, submit <= 23:59 |
+
+## 9. Format Tampilan Rating (dikunci 3 Des)
+Baris rating di halaman Detail & Saved:
+"Rating komunitas: 8.5 · Rating saya: ⭐⭐⭐⭐"
+- rating.average null  -> "Rating komunitas: -"
+- belum memberi rating -> "Rating saya: belum dinilai"
+- bintang = myRating (1-5); tap bintang di Saved = edit langsung (set merge:true).
