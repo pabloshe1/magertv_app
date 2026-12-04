@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../data/local/show_cache.dart';
 import '../../../data/models/show_model.dart';
 import '../../../data/repository/show_repository.dart';
 
@@ -13,7 +14,29 @@ class HomeController extends GetxController {
   final shows = <ShowModel>[].obs;
   final isLoading = true.obs;
   final errorMessage = ''.obs;
+  final infoMessage = ''.obs;
   final query = ''.obs;
+  final activeGenre = 'Semua'.obs;
+
+  static const genres = [
+    'Semua',
+    'Drama',
+    'Comedy',
+    'Crime',
+    'Thriller',
+    'Science-Fiction',
+    'Fantasy',
+    'Anime',
+    'Documentary',
+    'Romance',
+  ];
+
+  /// Filter genre diterapkan di sisi klien, sinkron dengan hasil pencarian.
+  List<ShowModel> get visibleShows {
+    final g = activeGenre.value;
+    if (g == 'Semua') return shows.toList();
+    return shows.where((s) => s.genres.contains(g)).toList();
+  }
 
   Timer? _debounce;
 
@@ -26,14 +49,23 @@ class HomeController extends GetxController {
   Future<void> load() async {
     isLoading.value = true;
     errorMessage.value = '';
+    infoMessage.value = '';
     try {
       final q = query.value.trim();
-      shows.value =
+      final list =
           q.isEmpty ? await _repo.getShows() : await _repo.searchShows(q);
+      shows.value = list;
+      if (q.isEmpty) await ShowCache.save(list);
     } catch (_) {
-      shows.value = [];
-      errorMessage.value =
-          'Gagal memuat data dari TVMaze. Periksa koneksi internetmu.';
+      final cached = ShowCache.read();
+      if (cached.isNotEmpty) {
+        shows.value = cached;
+        infoMessage.value = 'Offline: menampilkan cache terakhir.';
+      } else {
+        shows.value = [];
+        errorMessage.value =
+            'Gagal memuat data dari TVMaze. Periksa koneksi internetmu.';
+      }
     } finally {
       isLoading.value = false;
     }

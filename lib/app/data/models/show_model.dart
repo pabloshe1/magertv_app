@@ -1,12 +1,26 @@
+import 'package:hive_ce/hive_ce.dart';
+
+part 'show_model.g.dart';
+
+@HiveType(typeId: 1)
 class ShowModel {
+  @HiveField(0)
   final int id;
+  @HiveField(1)
   final String name;
+  @HiveField(2)
   final List<String> genres;
+  @HiveField(3)
   final String imageUrl;
+  @HiveField(4)
   final double rating;
+  @HiveField(5)
   final String summary;
+  @HiveField(6)
   final String status;
+  @HiveField(7)
   final String language;
+  @HiveField(8)
   final String premiered;
 
   const ShowModel({
