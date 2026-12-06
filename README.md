@@ -4,7 +4,7 @@
 
 ## Identitas Peserta
 - **Nama Lengkap:** Febriana Nugraha
-- **Asal Sekolah / Kelas:** SMK IT Assyifa / XII RPL
+- **Asal Sekolah / Kelas:** SMK IT Assyifa / XI RPL
 - **Tema & REST API:** Opsi 2 - MagerTV / Watchlist Serial TV (TVMaze Public API)
 
 ## Tautan Penting
