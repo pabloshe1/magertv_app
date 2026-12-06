@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const primary = Color(0xFF6C5CE7);
-  static const primaryDark = Color(0xFF4834D4);
-  static const accent = Color(0xFFFF6B81);
-  static const bgLight = Color(0xFFF6F5FB);
-  static const bgDark = Color(0xFF121220);
-  static const cardDark = Color(0xFF1E1E32);
-  static const List<Color> gradient = [primary, primaryDark];
+  static const primary = Color(0xFFE50914);
+  static const primarySoft = Color(0xFFFF3B30);
+  static const bgDark = Color(0xFF0B0B0F);
+  static const cardDark = Color(0xFF17171C);
+  static const fieldDark = Color(0xFF1E1E24);
+  static const bgLight = Color(0xFFF7F7F9);
+  static const inkLight = Color(0xFF141414);
+  static const List<Color> gradient = [Color(0xFFFF512F), Color(0xFFE50914)];
 }
 
 class AppTheme {
@@ -16,31 +17,31 @@ class AppTheme {
 
   static ThemeData _base(Brightness b) {
     final isLight = b == Brightness.light;
+    final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary, brightness: b);
     return ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.primary, brightness: b, secondary: AppColors.accent),
+      colorScheme: scheme.copyWith(primary: AppColors.primary, secondary: AppColors.primarySoft),
       scaffoldBackgroundColor: isLight ? AppColors.bgLight : AppColors.bgDark,
       appBarTheme: AppBarTheme(
         centerTitle: false,
         elevation: 0,
         backgroundColor: Colors.transparent,
-        foregroundColor: isLight ? const Color(0xFF1B1B2F) : Colors.white,
+        foregroundColor: isLight ? AppColors.inkLight : Colors.white,
         titleTextStyle: TextStyle(
             fontSize: 22,
-            fontWeight: FontWeight.w800,
-            letterSpacing: .3,
-            color: isLight ? const Color(0xFF1B1B2F) : Colors.white),
+            fontWeight: FontWeight.w900,
+            letterSpacing: .5,
+            color: isLight ? AppColors.inkLight : Colors.white),
       ),
       cardTheme: CardThemeData(
         color: isLight ? Colors.white : AppColors.cardDark,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: isLight ? Colors.white : AppColors.cardDark,
+        fillColor: isLight ? Colors.white : AppColors.fieldDark,
         border: _border(isLight),
         enabledBorder: _border(isLight),
         focusedBorder: _border(isLight, focused: true),
@@ -51,10 +52,22 @@ class AppTheme {
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
           minimumSize: const Size.fromHeight(52),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+          textStyle: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: .3),
         ),
       ),
+      chipTheme: ChipThemeData(
+        selectedColor: AppColors.primary,
+        backgroundColor: isLight ? Colors.white : AppColors.fieldDark,
+        side: BorderSide(color: isLight ? Colors.black12 : Colors.white24),
+        shape: const StadiumBorder(),
+        labelStyle: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: isLight ? AppColors.inkLight : Colors.white),
+        secondaryLabelStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Colors.white),
+      ),
+      dividerTheme: DividerThemeData(color: isLight ? Colors.black12 : Colors.white12),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -62,13 +75,10 @@ class AppTheme {
     );
   }
 
-  static OutlineInputBorder _border(bool isLight, {bool focused = false}) =>
-      OutlineInputBorder(
+  static OutlineInputBorder _border(bool isLight, {bool focused = false}) => OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(
-          color: focused
-              ? AppColors.primary
-              : (isLight ? const Color(0x1A1B1B2F) : Colors.white24),
+          color: focused ? AppColors.primary : (isLight ? Colors.black12 : Colors.white24),
           width: focused ? 2 : 1,
         ),
       );

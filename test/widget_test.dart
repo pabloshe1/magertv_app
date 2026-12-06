@@ -1,30 +1,19 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:magertv_app/main.dart';
+import 'package:magertv_app/app/core/utils/validators.dart';
+import 'package:magertv_app/app/data/models/show_model.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('stripHtml membersihkan tag HTML dari sinopsis TVMaze', () {
+    expect(ShowModel.stripHtml('<p>Halo <b>dunia</b></p>'), 'Halo dunia');
+    expect(ShowModel.stripHtml(''), '-');
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('validasi email dan sandi sesuai rubrik', () {
+    expect(Validators.email('abc'), isNotNull);
+    expect(Validators.email('a@b.co'), isNull);
+    expect(Validators.password('123'), isNotNull);
+    expect(Validators.password('123456'), isNull);
+    expect(Validators.confirm('123456', '123456'), isNull);
+    expect(Validators.confirm('123457', '123456'), isNotNull);
   });
 }

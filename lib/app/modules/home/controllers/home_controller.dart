@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../../core/network/result.dart';
 import '../../../data/local/show_cache.dart';
 import '../../../data/models/show_model.dart';
 import '../../../data/repository/show_repository.dart';
@@ -50,25 +51,23 @@ class HomeController extends GetxController {
     isLoading.value = true;
     errorMessage.value = '';
     infoMessage.value = '';
-    try {
-      final q = query.value.trim();
-      final list =
-          q.isEmpty ? await _repo.getShows() : await _repo.searchShows(q);
-      shows.value = list;
-      if (q.isEmpty) await ShowCache.save(list);
-    } catch (_) {
+    final q = query.value.trim();
+    final result =
+        q.isEmpty ? await _repo.getShows() : await _repo.searchShows(q);
+    if (result is Success<List<ShowModel>>) {
+      shows.value = result.data;
+      if (q.isEmpty) await ShowCache.save(result.data);
+    } else if (result is Failure<List<ShowModel>>) {
       final cached = ShowCache.read();
-      if (cached.isNotEmpty) {
+      if (q.isEmpty && cached.isNotEmpty) {
         shows.value = cached;
         infoMessage.value = 'Offline: menampilkan cache terakhir.';
       } else {
         shows.value = [];
-        errorMessage.value =
-            'Gagal memuat data dari TVMaze. Periksa koneksi internetmu.';
+        errorMessage.value = result.message;
       }
-    } finally {
-      isLoading.value = false;
     }
+    isLoading.value = false;
   }
 
   /// Debounce 500ms biar tidak menembak API tiap ketikan (rate limit TVMaze).

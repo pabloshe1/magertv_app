@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'gradient_button.dart';
 
 /// Bottom sheet rating 1-5 bintang + catatan pribadi.
+/// State sheet dikelola Rx + Obx (tanpa setState, sesuai rubrik).
 Future<void> showRatingSheet({
   required String title,
   int initialRating = 0,
@@ -38,11 +39,16 @@ class _RatingSheet extends StatefulWidget {
 }
 
 class _RatingSheetState extends State<_RatingSheet> {
-  // State lokal UI sheet (bukan state bisnis aplikasi).
-  late int _rating = widget.initialRating;
+  final _rating = 0.obs;
+  final _saving = false.obs;
   late final TextEditingController _noteC =
       TextEditingController(text: widget.initialNote);
-  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _rating.value = widget.initialRating;
+  }
 
   @override
   void dispose() {
@@ -51,17 +57,17 @@ class _RatingSheetState extends State<_RatingSheet> {
   }
 
   Future<void> _submit() async {
-    if (_rating == 0) {
+    if (_rating.value == 0) {
       Get.snackbar('Rating belum dipilih', 'Ketuk 1-5 bintang dulu ya.',
           snackPosition: SnackPosition.BOTTOM);
       return;
     }
-    setState(() => _saving = true);
+    _saving.value = true;
     try {
-      await widget.onSave(_rating, _noteC.text.trim());
+      await widget.onSave(_rating.value, _noteC.text.trim());
       Get.back();
     } finally {
-      if (mounted) setState(() => _saving = false);
+      _saving.value = false;
     }
   }
 
@@ -74,8 +80,7 @@ class _RatingSheetState extends State<_RatingSheet> {
       child: Container(
         decoration: BoxDecoration(
           color: theme.colorScheme.surface,
-          borderRadius:
-              const BorderRadius.vertical(top: Radius.circular(28)),
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
         ),
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         child: Column(
@@ -99,22 +104,22 @@ class _RatingSheetState extends State<_RatingSheet> {
                 style: theme.textTheme.titleMedium
                     ?.copyWith(fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                5,
-                (i) => IconButton(
-                  icon: Icon(
-                    i < _rating
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
-                    color: Colors.amber.shade700,
-                    size: 34,
+            Obx(() => Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: List.generate(
+                    5,
+                    (i) => IconButton(
+                      icon: Icon(
+                        i < _rating.value
+                            ? Icons.star_rounded
+                            : Icons.star_outline_rounded,
+                        color: Colors.amber.shade700,
+                        size: 34,
+                      ),
+                      onPressed: () => _rating.value = i + 1,
+                    ),
                   ),
-                  onPressed: () => setState(() => _rating = i + 1),
-                ),
-              ),
-            ),
+                )),
             const SizedBox(height: 8),
             TextField(
               controller: _noteC,
@@ -125,12 +130,12 @@ class _RatingSheetState extends State<_RatingSheet> {
               ),
             ),
             const SizedBox(height: 16),
-            GradientButton(
-              label: 'Simpan',
-              icon: Icons.bookmark_add_rounded,
-              loading: _saving,
-              onPressed: _submit,
-            ),
+            Obx(() => GradientButton(
+                  label: 'Simpan',
+                  icon: Icons.bookmark_add_rounded,
+                  loading: _saving.value,
+                  onPressed: _submit,
+                )),
           ],
         ),
       ),

@@ -9,9 +9,21 @@ class AuthFailure implements Exception {
 }
 
 class AuthService extends GetxService {
+  static AuthService get to => Get.find<AuthService>();
+
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  User? get user => _auth.currentUser;
+  /// Status login reaktif (.obs) sesuai blueprint bootcamp.
+  final Rxn<User> userRx = Rxn<User>();
+
+  @override
+  void onInit() {
+    super.onInit();
+    userRx.value = _auth.currentUser;
+    _auth.authStateChanges().listen((u) => userRx.value = u);
+  }
+
+  User? get user => userRx.value ?? _auth.currentUser;
   bool get isLoggedIn => user != null;
   String get userEmail => user?.email ?? '-';
   Stream<User?> get authStateChanges => _auth.authStateChanges();
